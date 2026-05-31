@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Backup System | Nguyễn Tấn Anh</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="../css/index.css" rel="stylesheet">
+    <link rel="icon" href="https://i.ibb.co/KcpwjMTx/Screenshot-2025-12-05-005415-removebg-preview.png" type="image/x-icon">
+
+<style>
+    /* Reset & Base */
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: #F0EFFF; /* Màu nền nhẹ nhàng hơn */
+        color: #1A1A1A;
+    }
+
+    .page-container {
+        max-width: 1000px;
+        margin: 140px auto 60px;
+        padding: 0 20px;
+    }
+
+    /* ===== Khối Section Duy Nhất ===== */
+    .main-content-wrapper {
+        background: #FFFFFF;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(108, 99, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Header của Section */
+    .content-header {
+        background: #6C63FF;
+        color: #fff;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .content-header h1 {
+        margin: 0;
+        font-size: 28px;
+        color: #fff; /* Ghi đè style cũ */
+    }
+
+    /* Thân Section chia 2 cột */
+    .content-body {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr; /* Chia 2 phần */
+        gap: 40px;
+        padding: 50px;
+    }
+
+    /* Cột trái: Giới thiệu */
+    .intro-column h2 {
+        color: #6C63FF;
+        font-size: 22px;
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .intro-column p {
+        text-align: justify;
+        color: #555;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    /* Cột phải: Các nguyên nhân */
+    .causes-column {
+        background: #F8F7FF;
+        padding: 30px;
+        border-radius: 20px;
+    }
+
+    .causes-column h2 {
+        font-size: 20px;
+        margin-bottom: 25px;
+        color: #352F78;
+    }
+
+    .cause-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .cause-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #E0DDFE;
+    }
+
+    .cause-card:last-child { border-bottom: none; }
+
+    .cause-icon {
+        background: #6C63FF;
+        color: #fff;
+        width: 35px;
+        height: 35px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
+    .cause-info strong {
+        display: block;
+        color: #352F78;
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
+
+    .cause-info p {
+        font-size: 13.5px;
+        margin: 0;
+        color: #666;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+        .content-body {
+            grid-template-columns: 1fr;
+            padding: 30px;
+        }
+        .page-container { margin-top: 100px; }
+    }
+    /* Style bổ sung cho phần Giải pháp */
+    .solutions-section {
+        background: #352F78; /* Màu nền đậm để phân biệt với phần trên */
+        padding: 50px;
+        color: #fff;
+        margin: auto;
+        max-width: 1000px;
+        border-radius: 30px;
+    }
+
+    .solutions-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .solutions-header h2 {
+        color: #fff;
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .solutions-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .solution-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 30px;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .solution-card:hover {
+        background: #6C63FF;
+        transform: translateY(-10px);
+        border-color: transparent;
+    }
+
+    .solution-card i {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #A5A1FF;
+    }
+
+    .solution-card:hover i {
+        color: #fff;
+    }
+
+    .solution-card h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #fff;
+    }
+
+    .solution-card p {
+        font-size: 14px;
+        color: #D1CFFF;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Responsive cho phần giải pháp */
+    @media (max-width: 850px) {
+        .solutions-grid {
+            grid-template-columns: 1fr;
+        }
+        .solutions-section {
+            padding: 30px;
+            margin-left: 20px;
+            margin-right: 20px;
+        }
+    }
+    
+    
+.multi-layer-backup {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* Khối lớn duy nhất */
+.main-hybrid-box {
+    background: #FFFFFF;
+    border-radius: 40px;
+    box-shadow: 0 25px 50px rgba(108, 99, 255, 0.15);
+    overflow: hidden;
+    border: 1px solid #E0DDFE;
+}
+
+/* Header */
+.hybrid-header {
+    background: #352F78;
+    padding: 40px;
+    text-align: center;
+    color: #fff;
+}
+
+.hybrid-header h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #fff;
+}
+
+.hybrid-header p {
+    margin: 10px 0 0;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+/* Thân nội dung chia cột */
+.hybrid-content {
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    gap: 20px;
+}
+
+.backup-pillar {
+    flex: 1;
+    text-align: center;
+}
+
+.pillar-icon {
+    font-size: 40px;
+    color: #6C63FF;
+    margin-bottom: 20px;
+}
+
+.backup-pillar h3 {
+    color: #352F78;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.pillar-desc {
+    color: #6C63FF;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.pillar-list {
+    text-align: left;
+    list-style: none;
+    padding: 0;
+}
+
+.pillar-list li {
+    font-size: 14.5px;
+    color: #555;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.pillar-list li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: #6C63FF;
+}
+
+/* Dấu cộng */
+.plus-sign {
+    font-size: 30px;
+    color: #CBD5E0;
+    padding: 0 20px;
+}
+
+/* Footer khối */
+.hybrid-footer {
+    background: #F8F7FF;
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid #E0DDFE;
+}
+
+.synergy-tag {
+    display: inline-block;
+    background: #6C63FF;
+    color: #fff;
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hybrid-footer p {
+    color: #444;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto 25px;
+}
+
+.standard-321 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #FFF;
+    padding: 15px 25px;
+    border-radius: 20px;
+    border: 1px dashed #6C63FF;
+    color: #352F78;
+    font-size: 14.5px;
+    max-width: fit-content;
+    margin: 0 auto;
+}
+
+.standard-321 i {
+    font-size: 20px;
+    color: #6C63FF;
+}
+.final-conclusion {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #E0DDFE;
+    font-size: 18px;
+    color: #352F78;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.final-conclusion i {
+    color: #FFD700; /* Màu vàng kim loại tạo sự uy tín */
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+}
+
+.final-conclusion strong {
+    color: #6C63FF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hiệu ứng nhẹ khi hover vào khối chính */
+.main-hybrid-box:hover .final-conclusion i {
+    transform: scale(1.2) rotate(15deg);
+    transition: all 0.3s ease;
+}
+/* Responsive */
+@media (max-width: 850px) {
+    .hybrid-content { flex-direction: column; padding: 30px; }
+    .plus-sign { transform: rotate(90deg); padding: 20px 0; }
+}
+    .security-tech-section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.security-wrapper {
+    background: #1A1A2E; /* Màu tối tạo cảm giác bảo mật cực cao */
+    border-radius: 40px;
+    padding: 60px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(108, 99, 255, 0.2);
+}
+
+/* Hiệu ứng trang trí nền */
+.security-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 50%;
+}
+
+.security-info {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.security-info h2 {
+    color: #fff;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.security-info p {
+    color: #A5A1FF;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.tech-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    padding: 40px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+    background: rgba(108, 99, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: #6C63FF;
+}
+
+.tech-icon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.tech-icon i {
+    font-size: 35px;
+    color: #6C63FF;
+}
+
+.tech-label {
+    font-size: 11px;
+    background: #6C63FF;
+    padding: 4px 12px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tech-card h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.tech-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #D1CFFF;
+    margin: 0;
+}
+
+.security-footer {
+    margin-top: 50px;
+    text-align: center;
+    padding: 20px;
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 15px;
+    font-size: 15px;
+    color: #A5A1FF;
+}
+
+.security-footer i {
+    margin-right: 10px;
+    color: #6C63FF;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .tech-grid { grid-template-columns: 1fr; }
+    .security-wrapper { padding: 40px 25px; }
+}
+    .api-integration-section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.api-wrapper {
+    background: #FFFFFF;
+    border-radius: 40px;
+    padding: 50px;
+    border: 1px solid #E0DDFE;
+    box-shadow: 0 15px 35px rgba(108, 99, 255, 0.08);
+}
+
+.api-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.api-badge {
+    background: #E3F2FD;
+    color: #1976D2;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.api-header h2 {
+    color: #352F78;
+    font-size: 26px;
+    margin: 15px 0 10px;
+}
+
+.api-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.api-card {
+    padding: 30px;
+    background: #F8F9FF;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.api-card:hover {
+    border-color: #6C63FF;
+    background: #fff;
+    box-shadow: 0 10px 20px rgba(108, 99, 255, 0.05);
+}
+
+.api-icon-box {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    font-size: 24px;
+    color: #4285F4;
+}
+
+.api-card h3 {
+    color: #352F78;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.api-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Quy trình Workflow */
+.api-workflow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #352F78;
+    padding: 25px;
+    border-radius: 20px;
+    color: #fff;
+}
+
+.workflow-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.step-num {
+    width: 24px;
+    height: 24px;
+    background: #6C63FF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.workflow-arrow {
+    color: #6C63FF;
+    opacity: 0.5;
+}
+
+@media (max-width: 800px) {
+    .api-grid { grid-template-columns: 1fr; }
+    .api-workflow { flex-direction: column; gap: 15px; }
+    .workflow-arrow { transform: rotate(90deg); }
+}
+    .video-demo-section {
+    max-width: 1000px;
+    margin: 60px auto 100px;
+    padding: 0 20px;
+}
+
+.demo-container {
+    background: #ffffff;
+    border-radius: 40px;
+    padding: 50px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.demo-header {
+    margin-bottom: 40px;
+}
+
+/* Badge LIVE nhấp nháy tạo sự chú ý */
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFF0F0;
+    color: #FF4D4D;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #FF4D4D;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.demo-header h2 {
+    color: #352F78;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.demo-header p {
+    color: #666;
+    font-size: 15px;
+}
+
+/* Tỷ lệ khung hình video 16:9 chuẩn */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(108, 99, 255, 0.2);
+    background: #000;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Các tính năng đi kèm bên dưới video */
+.demo-features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.feat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #352F78;
+    background: #F8F7FF;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-weight: 500;
+}
+
+.feat-item i {
+    color: #6C63FF;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .demo-container { padding: 30px 20px; }
+    .demo-features { gap: 15px; }
+    .feat-item { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="/">
+        <img style="width:40px" src="https://i.ibb.co/KcpwjMTx/Screenshot-2025-12-05-005415-removebg-preview.png" alt="TA">
+    </a>
+    <h1>Nguyễn Tấn Anh</h1>
+    <nav>
+        <a href="http://tananh.id.vn">Home</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#exp">Experience</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="page-container">
+    <div class="main-content-wrapper">
+        
+        <div class="content-header">
+            <h1>Hệ thống sao lưu dữ liệu tự động cho doanh nghiệp</h1>
+        </div>
+		
+        <div class="content-body">
+            <div class="intro-column">
+                <h2><i class="fas fa-book-open"></i> Giới thiệu đề tài</h2>
+               <!-- <img style="max-width:100%;margin-top: 20px; margin:auto" src="../img/login.png" alt="">-->
+                <p>
+                    Trong thời đại số hóa, dữ liệu trở thành một trong những tài sản quan trọng nhất đối với các tổ chức và doanh nghiệp. Mọi hoạt động của doanh nghiệp hiện đại, từ quản lý khách hàng, vận hành nội bộ đến định nghĩa chiến lược kinh doanh đều dựa vào dữ liệu. 
+                </p>
+                <p>
+                    Tuy nhiên, song với sự gia tăng về khối lượng và giá trị của dữ liệu, rủi ro mất mát dữ liệu cũng ngày càng lớn. Do đó, nhu cầu cấp thiết của các doanh nghiệp là phát triển một <b>hệ thống sao lưu dữ liệu tự động</b>, giúp tối ưu hóa quy trình vận hành, đảm bảo dữ liệu được bảo vệ liên tục và giảm tối đa thao tác của con người.
+                </p>
+            </div>
+
+            <div class="causes-column">
+                <h2>Rủi ro gây mất dữ liệu</h2>
+                
+                <div class="cause-list">
+                    <div class="cause-card">
+                        <div class="cause-icon"><i class="fas fa-tools"></i></div>
+                        <div class="cause-info">
+                            <strong>Sự cố kỹ thuật</strong>
+                            <p>Hư hỏng ổ cứng, lỗi phần mềm hoặc sự cố hệ thống có thể dẫn đến mất dữ liệu quan trọng.</p>
+                        </div>
+                    </div>
+
+                    <div class="cause-card">
+                        <div class="cause-icon"><i class="fas fa-user-ninja"></i></div>
+                        <div class="cause-info">
+                            <strong>Tấn công mạng</strong>
+                            <p>Nguy cơ từ mã độc, ransomware hoặc các cuộc tấn công mạng có thể mã hóa hoặc phá hủy dữ liệu.</p>
+                        </div>
+                    </div>
+
+                    <div class="cause-card">
+                        <div class="cause-icon"><i class="fas fa-mouse-pointer"></i></div>
+                        <div class="cause-info">
+                            <strong>Lỗi con người</strong>
+                            <p>Xóa, ghi đè dữ liệu hoặc thao tác sai có thể gây ra lỗi thoát dữ liệu nghiêm trọng</p>
+                        </div>
+                    </div>
+
+                    <div class="cause-card">
+                        <div class="cause-icon"><i class="fas fa-house-damage"></i></div>
+                        <div class="cause-info">
+                            <strong>Thiên tai</strong>
+                            <p>Hỏa hoạn, lũ lụt, động đất có thể làm hỏng cơ sở hạ tầng và gây mất dữ liệu vĩnh viễn.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+        </div>
+        
+    </div>
+</div>
+<div class="solutions-section">
+    <div class="solutions-header">
+        <h2><i class="fas fa-lightbulb"></i> Giải Pháp Công Nghệ</h2>
+        <p style="color: #A5A1FF;">Ứng dụng công nghệ hiện đại đảm bảo tính toàn vẹn và sẵn sàng của dữ liệu</p>
+    </div>
+
+    
+
+    <div class="solutions-grid" href="#two-layer-backup">
+        <div class="solution-card">
+            <i class="fas fa-layer-group"></i>
+            <h3>Sao lưu lai 2 tầng</h3>
+            <p>
+                Kết hợp lưu trữ tại chỗ (Local) để khôi phục nhanh và lưu trữ đám mây (Cloud) để đảm bảo an toàn tuyệt đối.
+            </p>
+        </div>
+
+        <div class="solution-card">
+            <i class="fas fa-clock"></i>
+            <h3>Tự động hóa lịch trình</h3>
+            <p>
+                Thiết lập kịch bản sao lưu tự động theo giờ, ngày hoặc tuần, loại bỏ hoàn toàn rủi ro từ việc quên sao lưu thủ công.
+            </p>
+        </div>
+
+        <div class="solution-card">
+            <i class="fas fa-user-shield"></i>
+            <h3>Giao thức bảo mật SFTP</h3>
+            <p>
+                Dữ liệu được truyền tải qua kênh mã hóa an toàn, ngăn chặn mọi nỗ lực đánh cắp thông tin trên đường truyền.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="multi-layer-backup" id="two-layer-backup">
+    <div class="main-hybrid-box">
+        <div class="hybrid-header">
+            <h2>Vì sao nên sao lưu lai 2 tầng?</h2>
+            <p>Sự kết hợp hoàn hảo giữa Tốc độ và An toàn tuyệt đối</p>
+        </div>
+
+        <div class="hybrid-content">
+            <div class="backup-pillar">
+                <div class="pillar-icon"><i class="fas fa-server"></i></div>
+                <h3>1. Sao lưu Cục bộ (Local)</h3>
+                <p class="pillar-desc">Sức mạnh của tốc độ</p>
+                <ul class="pillar-list">
+                    <li><strong>Khôi phục tức thì:</strong> Xử lý dữ liệu lớn qua LAN, không chờ Internet.</li>
+                    <li><strong>Kiểm soát 100%:</strong> Dữ liệu nằm trong tầm tay, bảo mật nội bộ cao.</li>
+                </ul>
+            </div>
+
+            <div class="plus-sign"><i class="fas fa-plus"></i></div>
+
+            <div class="backup-pillar">
+                <div class="pillar-icon"><i class="fas fa-cloud"></i></div>
+                <h3>2. Sao lưu Đám mây (Cloud)</h3>
+                <p class="pillar-desc">Lớp khiên chống thảm họa</p>
+                <ul class="pillar-list">
+                    <li><strong>An toàn vật lý:</strong> Không lo hỏa hoạn, lũ lụt hay mất cắp thiết bị.</li>
+                    <li><strong>Truy cập mọi nơi:</strong> Dữ liệu luôn sẵn sàng dù bạn ở bất cứ đâu.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="hybrid-footer">
+            <div class="synergy-tag">KẾT QUẢ: SAO LƯU LAI (HYBRID)</div>
+            <p>Hệ thống tự động điều phối: Ưu tiên khôi phục từ <b>Local</b> để đạt tốc độ cao nhất, đồng thời duy trì bản sao <b>Cloud</b> để đảm bảo không bao giờ mất dữ liệu.</p>
+            
+            <div class="standard-321">
+                <i class="fas fa-shield-halved"></i>
+                <span>Áp dụng quy tắc <b>3-2-1</b>: Có ít nhất <b>3</b> bản sao - Lưu trên <b>2</b> loại phương tiện - <b>1</b> bản lưu trữ ở xa.</span>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <div class="security-tech-section">
+    <div class="security-wrapper">
+        <div class="security-info">
+            <h2><i class="fas fa-user-shield"></i> Công nghệ Bảo mật</h2>
+            <p>Tôi áp dụng các tiêu chuẩn mã hóa để xây dựng nên một hệ thống an toàn.<P>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-network-wired"></i>
+                    <!-- <span class="tech-label">In-Transit</span> -->
+                </div>
+                <h3>Giao thức SFTP</h3>
+                <p>Khác với FTP thông thường, <b>SFTP (SSH File Transfer Protocol)</b> thiết lập một đường ống mã hóa riêng biệt. Dữ liệu được "đóng gói" an toàn trước khi truyền đi. Tôi sử dụng nó để mã hóa dữ liệu sao lưu từ client đến máy chủ lưu trữ cục bộ.</p>
+            </div>
+
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fas fa-key"></i>
+                   <!-- <span class="tech-label">At-Rest</span> -->
+                </div>
+                <h3>Mã hóa Bcrypt</h3>
+                <p>Mật khẩu được băm (hashing) bằng thuật toán <b>Bcrypt</b> kết hợp với cơ chế "Salt" ngẫu nhiên. Băm 1 chiều, không thể giải ngược. Cùng 1 chuỗi mỗi lần băm sẽ cho ra kết quả khác nhau. Tôi sử dụng thuật toán này để mã hóa mật khẩu người dùng đăng nhập vào hệ thống</p>
+            </div>
+        </div>
+
+        <div class="security-footer">
+            <i class="fas fa-lock"></i>
+            <span>Dữ liệu không chỉ được sao lưu, mà còn được bảo vệ toàn diện.</span>
+        </div>
+    </div>
+</div>
+    <div class="api-integration-section">
+    <div class="api-wrapper">
+        <div class="api-header">
+            <span class="api-badge">Connectivity</span>
+            <h2>Kết nối Google Drive API & OAuth 2.0</h2>
+            <p>Giải pháp lưu trữ đám mây chuẩn xác thực toàn cầu</p>
+        </div>
+
+        <div class="api-grid">
+            <div class="api-card">
+                <div class="api-icon-box">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg" alt="Google Drive API" width="40">
+                </div>
+                <h3>Google Drive API v3</h3>
+                <p>Hệ thống tương tác trực tiếp với máy chủ Google thông qua API phiên bản mới nhất, cho phép truyền tải dữ liệu lớn, quản lý tệp tin và cấu trúc thư mục sao lưu một cách tự động và ổn định.</p>
+            </div>
+
+            <div class="api-card">
+                <div class="api-icon-box">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h3>Xác thực OAuth 2.0</h3>
+                <p>Thay vì lưu trữ mật khẩu trực tiếp (nguy cơ rò rỉ), hệ thống sử dụng <b>Access Tokens</b>. Người dùng chỉ cần cấp quyền một lần duy nhất, đảm bảo ứng dụng không bao giờ biết được mật khẩu tài khoản Google của bạn.</p>
+            </div>
+        </div>
+
+        <div class="api-workflow">
+            <div class="workflow-step">
+                <div class="step-num">1</div>
+                <span>Yêu cầu quyền qua Google Console</span>
+            </div>
+            <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+            <div class="workflow-step">
+                <div class="step-num">2</div>
+                <span>Xác thực & Cấp Access Token</span>
+            </div>
+            <div class="workflow-arrow"><i class="fas fa-chevron-right"></i></div>
+            <div class="workflow-step">
+                <div class="step-num">3</div>
+                <span>Mã hóa & Đẩy dữ liệu lên Drive</span>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="video-demo-section">
+    <div class="demo-container">
+        <div class="demo-header">
+            <span class="live-badge">
+                <span class="dot"></span> LIVE DEMO
+            </span>
+            <h2>Demo ứng dụng</h2>
+        </div>
+
+        <div class="video-wrapper">
+            <iframe 
+                src="./video/demo_backup_app.mp4" 
+                title="Hệ thống sao lưu dữ liệu tự động Demo" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+</body>
+</html>

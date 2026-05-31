@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="wvyO1ko4fJ3dK1hM4fchDt3K6uZ6gq0ytoY9_ZL47oo" />
+    <title>CV - Nguyen Tan Anh</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="https://i.ibb.co/KcpwjMTx/Screenshot-2025-12-05-005415-removebg-preview.png"
+        type="image/x-icon">
+
+    <style>
+        /* ===================== CONFIG COLORS ===================== */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #06b6d4;
+            --accent: #0891b2;
+            --text-dark: #e2e8f0;
+            --text-light: #ffffff;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        html.light {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #0891b2;
+            --accent: #06b6d4;
+            --text-dark: #1e293b;
+            --text-light: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+html.light .hero-section {
+    background: linear-gradient(135deg, #d0e4f7 0%, #e8f3fc 100%);
+}
+        /* ===================== GLOBAL STYLES ===================== */
+        /* Ngăn chặn cuộn ngang toàn trang - FIX LỖI KHOẢNG TRẮNG */
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            width: 100%;
+            color: var(--text-dark);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.25rem;
+        }
+
+        /* ===================== WRAPPER ===================== */
+        .cv-wrapper {
+            width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .cv-main-container {
+            max-width: 1400px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.15);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+        }
+
+        .cv-main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+            z-index: 10;
+            border-radius: 20px 20px 0 0;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* ===================== HERO SECTION ===================== */
+        .hero-section {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Vòng tròn trang trí (Decoration Circle) */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        .profile-image-container {
+            flex-shrink: 0;
+        }
+
+        .profile-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.25);
+            object-fit: cover;
+            transition: 0.4s ease;
+            background-color: var(--card-bg);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05) rotate(3deg);
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(6, 182, 212, 0.35);
+        }
+
+        .hero-content {
+            color: white;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin: 0 0 12px 0;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.1;
+            color: var(--text-light);
+        }
+
+        .hero-content .job-title {
+            font-size: 24px;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .hero-content .profile-summary {
+            font-size: 17px;
+            opacity: 0.95;
+            max-width: 700px;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .contact-quick {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(12px);
+            transition: 0.3s ease;
+            font-size: 14px;
+            color: var(--text-light);
+            border: 1px solid var(--primary);
+        }
+
+        .contact-badge:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .contact-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .contact-badge:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===================== LAYOUT & SIDEBAR ===================== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+            min-height: 800px;
+        }
+
+        .sidebar-content {
+            background-color: var(--card-bg);
+            padding: 50px 30px;
+            height: 100%;
+            border-right: 1px solid var(--border);
+        }
+
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-section h2 {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .sidebar-section h2::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item-full {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .contact-item-full svg {
+            color: var(--primary);
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-item-full a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .contact-item-full a:hover {
+            color: var(--primary);
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #lbl-core-tech {
+            display: none !important;
+        }
+
+        /* ===================== MAIN CONTENT ===================== */
+        .main-content {
+            padding: 50px;
+            background-color: var(--bg-color);
+        }
+
+        .section-block {
+            margin-bottom: 50px;
+        }
+
+        .section-block h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-block h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        /* Education */
+        .education-card {
+            border-left: 5px solid var(--primary);
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 10px 20px;
+            align-items: baseline;
+        }
+
+        .edu-label {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .edu-value {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Skills & Exp */
+        .skills-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .skill-group h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--card-bg);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .skill-list-main li {
+            position: relative;
+            padding-left: 5px;
+            list-style: none;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        .skill-list-main li::before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            font-size: 1.2em;
+        }
+
+        #exp-time::before {
+            display: none !important;
+        }
+
+        #proj1-meta::before {
+            display: none !important;
+        }
+
+        #proj2-meta::before {
+            display: none !important;
+        }
+
+        .experience-card,
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .experience-card::before,
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .experience-card:hover,
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
+            border-color: var(--primary);
+            background: var(--primary);
+            background: rgba(6, 182, 212, 0.05);
+        }
+
+        .experience-card h3,
+        .project-card h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-style: italic;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .meta-info::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .description-text {
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .interests-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .interest-tag {
+            background: var(--card-bg);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        /* ===================== TOP CONTROLS ===================== */
+        .top-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 99;
+        }
+
+        /* Download Button */
+        .download-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dl-main-btn {
+            background-color: rgba(6, 182, 212, 0.2);
+            color: var(--text-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--primary);
+            backdrop-filter: blur(5px);
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dl-main-btn:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Dropdown with Flag */
+        .dl-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 110%;
+            background-color: var(--card-bg);
+            min-width: 180px;
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
+            border-radius: 12px;
+            z-index: 100;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .dl-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .dl-dropdown a {
+            color: var(--text-dark);
+            padding: 12px 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dl-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .dl-dropdown a:hover {
+            background-color: var(--border);
+            color: var(--primary);
+        }
+
+        .dl-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .dl-dropdown a {
+            color: #374151;
+            padding: 12px 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .dl-dropdown a img {
+            width: 24px;
+            height: 16px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .dl-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .dl-dropdown a:hover {
+            background-color: #f3f4f6;
+            color: var(--primary);
+        }
+
+        /* Language Switcher (Text Style) */
+        .lang-switch {
+            display: flex;
+            gap: 5px;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 5px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--primary);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 15px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 5px rgba(6, 182, 212, 0.3);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--text-light);
+        }
+
+        /* Back Button */
+        .back-portfolio {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(6, 182, 212, 0.4);
+            cursor: pointer;
+            transition: 0.25s ease-in-out;
+            z-index: 9999;
+        }
+
+        .back-portfolio:hover {
+            background: var(--accent);
+            transform: scale(1.1) rotate(-10deg);
+        }
+
+        .back-portfolio .arrow {
+            font-size: 18px;
+        }
+
+        .back-portfolio .label {
+            font-size: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===================== THEME SWITCHER ===================== */
+        .theme-switcher {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: 1px solid var(--primary);
+            transition: 0.3s ease;
+            z-index: 99;
+        }
+
+        .theme-switcher:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .theme-switcher-icon {
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===================== FOOTER ===================== */
+        .cv-footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 40px 50px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .cv-footer p {
+            margin: 0 0 10px 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 20px auto;
+        }
+
+        /* ===================== RESPONSIVE (MOBILE FIX) ===================== */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-content {
+                border-right: none;
+                border-bottom: 1px solid var(--card-bg);
+            }
+
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            /* FIX LỖI KHOẢNG TRẮNG BÊN PHẢI (Đã xóa dòng lỗi cũ) */
+            .hero-section::before {
+                width: 300px;
+                height: 300px;
+                top: -10%;
+                right: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                /* Căn giữa vòng tròn */
+            }
+
+            .contact-quick {
+                justify-content: center;
+            }
+
+            .education-card {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .edu-label {
+                color: var(--accent);
+                font-size: 12px;
+                margin-top: 10px;
+            }
+
+            .skills-two-col {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .top-controls {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cv-main-container {
+                border-radius: 0;
+            }
+
+            .cv-wrapper {
+                padding: 0;
+            }
+
+            .profile-image {
+                width: 160px;
+                height: 160px;
+            }
+
+            .theme-switcher {
+                top: 10px;
+                left: 10px;
+                font-size: 11px;
+                padding: 4px 8px;
+            }
+
+            .cv-footer {
+                padding: 30px 20px;
+                font-size: 12px;
+            }
+
+            .footer-links {
+                gap: 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="cv-wrapper">
+        <div class="cv-main-container">
+            <div class="theme-switcher" id="themeSwitcher" title="Toggle Light/Dark Mode">
+                <span class="theme-switcher-icon" id="themeIcon">🌙</span>
+                <span id="themeLabel" style="font-size: 12px; color: var(--text-muted);">Dark</span>
+            </div>
+            <div class="hero-section">
+
+                <div class="top-controls">
+
+                    <div class="download-wrapper">
+                        <button class="dl-main-btn" id="downloadBtn">
+                            <span id="btn-dl-text">Download CV</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 21l-12-18h24z" />
+                            </svg>
+                        </button>
+
+                        <div class="dl-dropdown" id="downloadMenu">
+                            <a href="./file/CV_NguyenTanAnh_Vie.pdf" download>
+                                <img src="https://flagcdn.com/w40/vn.png" alt="VN"> Tiếng Việt (PDF)
+                            </a>
+                            <a href="./file/CV_NguyenTanAnh_Eng.pdf" download>
+                                <img src="https://flagcdn.com/w40/gb.png" alt="UK"> English (PDF)
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lang-switch">
+                        <button class="lang-btn" onclick="switchLang('vi')">VIE</button>
+                        <button class="lang-btn active" onclick="switchLang('en')">ENG</button>
+                    </div>
+                </div>
+                <div class="profile-image-container"><img id="profile-image" class="profile-image"
+                        src="/img/tananh.jpeg" alt="Nguyen Tan Anh" onerror="this.style.display='none';">
+                </div>
+                <div class="hero-content">
+                    <h1 id="full-name">NGUYEN TAN ANH</h1>
+
+                    <div id="job-title" class="job-title">
+                        Software Engineer
+                    </div>
+                    <p id="profile-summary" class="profile-summary">I am a Software Engineer skilled in developing
+                        desktop and web applications, with experience in AI integration. I am passionate about creating
+                        intelligent systems that combine enterprise solutions with artificial intelligence to enhance
+                        productivity and user experience.</p>
+                    <div class="contact-quick">
+                        <div class="contact-badge">
+                            <svg fill="currentColor" viewbox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg><span id="email-quick">tananh.workmail@gmail.com</span>
+                        </div>
+                        <div class="contact-badge">
+                            <svg fill="currentColor" viewbox="0 0 20 20">
+                                <path
+                                    d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                            </svg><span id="phone-quick">0975372230</span>
+                        </div>
+                        <div class="contact-badge">
+                            <svg fill="currentColor" viewbox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd" />
+                            </svg><span id="address-quick">Dong Thap, Vietnam</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-grid">
+                <div class="sidebar-content">
+                    <div class="sidebar-section">
+                        <h2 id="lbl-contact">Contact Details</h2>
+                        <div class="contact-list">
+                            <div class="contact-item-full">
+                                <svg fill="currentColor" viewbox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                </svg><a id="email-full"
+                                    href="mailto:tananh.workmail@gmail.com">tananh.workmail@gmail.com</a>
+                            </div>
+                            <div class="contact-item-full">
+                                <svg fill="currentColor" viewbox="0 0 20 20">
+                                    <path
+                                        d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                                </svg><span id="phone-full">0975372230</span>
+                            </div>
+                            <div class="contact-item-full">
+                                <svg fill="currentColor" viewbox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                        clip-rule="evenodd" />
+                                </svg><span id="address-full">An Hoa Commune, Dong Thap Province</span>
+                            </div>
+                            <div class="contact-item-full">
+                                <svg fill="currentColor" viewbox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                                </svg>
+                                <a href="http://tananh.id.vn" target="_blank">tananh.id.vn</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h2 id="lbl-core-tech">Core Technologies</h2>
+                        <div class="skills-grid" id="core-tech-list">
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h2 id="lbl-interests">Interests</h2>
+                        <div class="interests-tags" id="interests-list">
+                            <div class="interest-tag">💻 Programming</div>
+                            <div class="interest-tag">🎤 Rap Music</div>
+                            <div class="interest-tag">⚽ Football</div>
+                            <div class="interest-tag">✈️ Travel</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-content">
+                    <div class="section-block">
+                        <h2 id="lbl-education">Education</h2>
+                        <div class="education-card">
+                            <div class="edu-label" id="lbl-edu-uni">University</div>
+                            <div class="edu-value" id="edu-uni">Can Tho University</div>
+                            <div class="edu-label" id="lbl-edu-major">Major</div>
+                            <div class="edu-value" id="edu-major">Computer Network and Data Communication</div>
+                            <div class="edu-label" id="lbl-edu-time">Duration</div>
+                            <div class="edu-value" id="edu-time">August 2021 – December 2025</div>
+                            <div class="edu-label">GPA</div>
+                            <div class="edu-value">3.11</div>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h2 id="lbl-skills">Professional Skills</h2>
+                        <div class="skills-two-col">
+                            <div class="skill-group">
+                                <h3 id="lbl-tech-expert">Technical Expertise</h3>
+                                <ul class="skill-list-main" id="tech-skills-list">
+                                </ul>
+                            </div>
+                            <div class="skill-group">
+                                <h3 id="lbl-soft-skill">Soft Skills</h3>
+                                <ul class="skill-list-main" id="soft-skills-list">
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-block">
+                        <h2 id="lbl-experience">Work Experience</h2>
+                        <div class="experience-card">
+                            <h3 id="exp-role">MekoSoft — Internship & Project Collaborator</h3>
+                            <div class="meta-info" id="exp-time">August 2025 – November 2025</div>
+                            <ul class="skill-list-main" id="exp-desc-list">
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <h2 id="lbl-projects">Featured Projects</h2>
+
+                        <div class="project-card">
+                            <h3 id="proj1-title">Automated Backup System</h3>
+                            <div class="meta-info" id="proj1-meta">January 2025 – August 2025 • Sole Developer</div>
+                            <ul class="skill-list-main" id="proj1-desc-list"></ul>
+                        </div>
+
+                        <div class="project-card">
+                            <h3 id="proj2-title">AI-Enhanced English Exam Preparation System</h3>
+                            <div class="meta-info" id="proj2-meta">October 2025 – November 2025 • Main Developer</div>
+                            <ul class="skill-list-main" id="proj2-desc-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script>
+        // DATA DEFINITIONS
+        const data = {
+            vi: {
+                btn_download: "Tải CV", job_title: "Software Engineer", summary: "Tôi là một Kỹ sư phần mềm có kinh nghiệm làm việc với hệ thống Web, Desktop App, và tích hợp AI. Mong muốn tham gia phát triển các hệ thống phần mềm đa nền tảng và tích hợp AI vào hệ thống.",
+                address_quick: "Cần Thơ", lbl_contact: "Thông tin liên hệ", lbl_core: "Công nghệ cốt lõi", lbl_interests: "Sở thích", address_full: "Đường 3/2, phường Tân An, TP. Cần Thơ",
+                interests: ["💻 Lập trình", "🎤 Rap", "⚽ Bóng đá", "✈️ Du lịch"], lbl_education: "Học vấn", lbl_edu_uni: "Đại học", edu_uni: "Đại Học Cần Thơ",
+                lbl_edu_major: "Chuyên ngành", edu_major: "Mạng máy tính và truyền thông dữ liệu", lbl_edu_time: "Thời gian", edu_time: "08/2021 – 12/2025",
+                lbl_skills: "Kỹ năng", lbl_tech_expert: "Kỹ năng chuyên môn",
+                tech_skills: ["Ngôn ngữ: Java, C/C++, HTML, CSS, JS", "Desktop App: WinForms, MFC, Java Swing", "Web: Liferay Portal, J2EE, REST API", "CSDL: Thành thạo MySQL, đã từng làm việc với Oracle", "Tools: Git, SVN, Postman.", "Hiểu về JSON, RESTful API. Kiến thức về bảo mật hệ thống c�� bản. Có kinh nghiệm tích hợp AI vào hệ thống web."],
+                lbl_soft_skill: "Kỹ năng mềm", soft_skills: ["Làm việc nhóm và độc lập đều tốt", "Kỹ năng giao tiếp mạnh, diễn đạt ý tưởng tốt", "Khả năng học công nghệ mới nhanh chóng", "Tư duy phân tích và giải quyết vấn đề tốt", "Khả năng sử dụng AI vào công việc ở mức tối ưu", " Kỹ năng sử dụng các công cụ văn phòng và viết báo cáo xuất sắc", "Kỹ năng quản lý thời gian về báo cáo task và deadline đúng hạn"],
+                lbl_experience: "Kinh nghiệm làm việc", exp_role: "MekoSoft — Thực tập & Cộng tác viên dự án", exp_time: "08/2025 – 12/2025", exp_desc: [
+                    "Tham gia phát triển và bảo trì các module web doanh nghiệp trên nền tảng Liferay Portal (Java).",
+                    "Nghiên cứu và tích hợp các công nghệ AI vào ứng dụng web để tối ưu hóa trải nghiệm người dùng.",
+                    "Phối hợp cùng team xử lý các yêu cầu kỹ thuật và sửa lỗi hệ thống."
+                ],
+                lbl_projects: "Dự án", proj1_title: "Phát triển hệ thống sao lưu dữ liệu tự động", proj1_meta: "01/2025 – 08/2025 • Sole Developer", proj1_desc: [
+                    "Thiết kế và phát triển hệ thống sao lưu dữ liệu đa tầng cho doanh nghiệp bằng Java Swing.",
+                    "Xây dựng cơ chế mã hóa dữ liệu nâng cao và lập lịch sao lưu tự động.",
+                    "Tích hợp Google Drive API làm kho lưu trữ đám mây dự phòng.",
+                    "Phát triển giao diện Desktop trực quan, dễ sử dụng cho người quản trị."
+                ],
+                proj2_title: "Tích hợp AI hỗ trợ hệ thống ôn thi tiếng Anh", proj2_meta: "10/2025 – 11/2025 • Main Developer", proj2_desc: [
+                    "Tích hợp AI hỗ trợ luyện 4 kỹ năng (Nghe, Nói, Đọc, Viết) trên nền tảng Liferay.",
+                    "Sử dụng OpenAI GPT để chấm điểm và sửa lỗi bài viết (Writing).",
+                    "Tích hợp AssemblyAI cho việc nhận diện giọng nói và Google TTS để phát âm.",
+                    "Xây dựng Backend xử lý luồng dữ liệu JSON và các tác vụ bất đồng bộ qua API."
+                ]
+            },
+            en: {
+                btn_download: "Download CV", job_title: "Software Engineer", summary: "I am a Developer with experience in Web systems, Desktop applications, and AI integration. I am seeking opportunities to develop cross-platform software systems and integrate AI into real world applications.",
+                address_quick: "Can Tho", lbl_contact: "Contact Details", lbl_core: "Core Technologies", lbl_interests: "Interests", address_full: "3/2 Street, Tan An Ward, Can Tho City",
+                interests: ["💻 Programming", "🎤 Rap Music", "⚽ Football", "✈️ Travel"], lbl_education: "Education", lbl_edu_uni: "University", edu_uni: "Can Tho University",
+                lbl_edu_major: "Major", edu_major: "Computer Network and Data Communication", lbl_edu_time: "Duration", edu_time: "August 2021 – December 2025",
+                lbl_skills: "Professional Skills", lbl_tech_expert: "Technical Expertise",
+                tech_skills: ["Languages: Java, C/C++, HTML, CSS, JavaScript", "Desktop Development: WinForms, MFC, Java Swing", "Web Development: Liferay Portal, J2EE, REST APIs", "Databases: MySQL (pro cient), Oracle (coursework experience)", "Tools: Git, SVN, Postman.", "Strong understanding of JSON, RESTful APIs, and basic system security", "Experience integrating AI into web applications"],
+                lbl_soft_skill: "Soft Skills", soft_skills: [" Strong teamwork and independent working ability", " Excellent communication and idea presentation skills", "Fast learner with the ability to adapt to new technologies", "Strong analytical and problem-solving skills", "Effective use of AI tools to optimize work", " Pro cient in of ce tools and report writing", "Good time management, ensuring tasks meet deadlines"],
+                lbl_experience: "Work Experience", exp_role: "MekoSoft — Internship & Project Collaborator", exp_time: "August 2025 – November 2025", exp_desc: [
+                    "Developed and maintained enterprise web modules using Liferay Portal (Java-based framework).",
+                    "Researched and integrated AI technologies into web applications to enhance productivity.",
+                    "Collaborated with the team to handle technical requirements and system debugging."],
+                lbl_projects: "Featured Projects", proj1_title: "Automated Backup System", proj1_meta: "January 2025 – August 2025 • Sole Developer", proj1_desc: [
+                    "Designed and built a comprehensive desktop application for automated enterprise data backup.",
+                    "Implemented a hybrid multi-layer backup model with advanced data encryption protocols.",
+                    "Integrated Google Drive API for secure cloud storage destinations.",
+                    "Developed an intuitive user interface using Java Swing."],
+                proj2_title: "AI-Enhanced English Exam Preparation System", proj2_meta: "October 2025 – November 2025 • Main Developer", proj2_desc: [
+                    "Integrated AI features on Liferay Platform to support Listening, Speaking, Reading, and Writing skills.",
+                    "Leveraged OpenAI GPT for automated writing evaluation and feedback.",
+                    "Integrated AssemblyAI for speech-to-text and Google TTS for realistic voice output.",
+                    "Handled complex API integrations, JSON data processing, and asynchronous workflows."]
+            }
+        };
+
+        function switchLang(lang) {
+            const d = data[lang];
+            if (!d) return;
+            document.getElementById('btn-dl-text').textContent = d.btn_download;
+            document.getElementById('job-title').textContent = d.job_title;
+            document.getElementById('profile-summary').textContent = d.summary;
+            document.getElementById('address-quick').textContent = d.address_quick;
+            document.getElementById('address-full').textContent = d.address_full;
+            document.getElementById('lbl-contact').textContent = d.lbl_contact;
+            document.getElementById('lbl-core-tech').textContent = d.lbl_core;
+            document.getElementById('lbl-interests').textContent = d.lbl_interests;
+            document.getElementById('lbl-education').textContent = d.lbl_education;
+            document.getElementById('lbl-edu-uni').textContent = d.lbl_edu_uni;
+            document.getElementById('edu-uni').textContent = d.edu_uni;
+            document.getElementById('lbl-edu-major').textContent = d.lbl_edu_major;
+            document.getElementById('edu-major').textContent = d.edu_major;
+            document.getElementById('lbl-edu-time').textContent = d.lbl_edu_time;
+            document.getElementById('edu-time').textContent = d.edu_time;
+            document.getElementById('lbl-skills').textContent = d.lbl_skills;
+            document.getElementById('lbl-tech-expert').textContent = d.lbl_tech_expert;
+            document.getElementById('lbl-soft-skill').textContent = d.lbl_soft_skill;
+            document.getElementById('lbl-experience').textContent = d.lbl_experience;
+            document.getElementById('exp-role').textContent = d.exp_role;
+            document.getElementById('exp-time').textContent = d.exp_time;
+            //document.getElementById('exp-desc').textContent = d.exp_desc;
+            document.getElementById('lbl-projects').textContent = d.lbl_projects;
+            document.getElementById('proj1-title').textContent = d.proj1_title;
+            document.getElementById('proj1-meta').textContent = d.proj1_meta;
+            //document.getElementById('proj1-desc').textContent = d.proj1_desc;
+            document.getElementById('proj2-title').textContent = d.proj2_title;
+            document.getElementById('proj2-meta').textContent = d.proj2_meta;
+            //document.getElementById('proj2-desc').textContent = d.proj2_desc;
+
+            const intList = document.getElementById('interests-list'); intList.innerHTML = '';
+            d.interests.forEach(i => { const div = document.createElement('div'); div.className = 'interest-tag'; div.textContent = i; intList.appendChild(div); });
+            const techList = document.getElementById('tech-skills-list'); techList.innerHTML = '';
+            d.tech_skills.forEach(item => { const li = document.createElement('li'); li.textContent = item; techList.appendChild(li); });
+            const softList = document.getElementById('soft-skills-list'); softList.innerHTML = '';
+            d.soft_skills.forEach(item => { const li = document.createElement('li'); li.textContent = item; softList.appendChild(li); });
+
+            // Render Experience List
+            const expList = document.getElementById('exp-desc-list');
+            expList.innerHTML = '';
+            d.exp_desc.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                expList.appendChild(li);
+            });
+
+            // Render Project 1 List
+            const p1List = document.getElementById('proj1-desc-list');
+            p1List.innerHTML = '';
+            d.proj1_desc.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                p1List.appendChild(li);
+            });
+
+            // Render Project 2 List
+            const p2List = document.getElementById('proj2-desc-list');
+            p2List.innerHTML = '';
+            d.proj2_desc.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                p2List.appendChild(li);
+            });
+
+            const btns = document.querySelectorAll('.lang-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            if (lang === 'vi') btns[0].classList.add('active'); else btns[1].classList.add('active');
+        }
+
+        const dlBtn = document.getElementById('downloadBtn');
+        const dlMenu = document.getElementById('downloadMenu');
+        dlBtn.addEventListener('click', function (e) { e.stopPropagation(); dlMenu.classList.toggle('show'); });
+        window.addEventListener('click', function (e) { if (!dlBtn.contains(e.target) && !dlMenu.contains(e.target)) { dlMenu.classList.remove('show'); } });
+
+        // Theme Switcher
+        const themeSwitcher = document.getElementById('themeSwitcher');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeLabel = document.getElementById('themeLabel');
+        const html = document.documentElement;
+        
+        // Initialize theme from localStorage
+        const savedTheme = localStorage.getItem('cv-theme') || 'dark';
+        if (savedTheme === 'light') {
+            html.classList.add('light');
+            themeIcon.textContent = '☀️';
+            themeLabel.textContent = 'Light';
+        } else {
+            themeIcon.textContent = '🌙';
+            themeLabel.textContent = 'Dark';
+        }
+
+        themeSwitcher.addEventListener('click', function() {
+            const isLight = html.classList.contains('light');
+            if (isLight) {
+                html.classList.remove('light');
+                localStorage.setItem('cv-theme', 'dark');
+                themeIcon.textContent = '🌙';
+                themeLabel.textContent = 'Dark';
+            } else {
+                html.classList.add('light');
+                localStorage.setItem('cv-theme', 'light');
+                themeIcon.textContent = '☀️';
+                themeLabel.textContent = 'Light';
+            }
+        });
+
+        switchLang('en');
+    </script>
+
+    <!-- Footer -->
+    <div class="cv-footer">
+        <div class="footer-divider"></div>
+        <p><strong>Nguyen Tan Anh</strong></p>
+        <p>Software Engineer | Full-Stack Developer</p>
+        <div class="footer-links">
+            <a href="mailto:tananh.workmail@gmail.com">Email</a>
+            <a href="http://tananh.id.vn/">Portfolio</a>
+            <a href="https://zalo.me/0975372230" target="_blank">Zalo</a>
+            <a href="https://www.facebook.com/nguyen.tan.anh.28.11.2003" target="_blank">Facebook</a>
+        </div>
+        <p style="margin-top: 20px; font-size: 12px; color: var(--text-muted);">© 2026 Nguyen Tan Anh. All rights reserved.</p>
+    </div>
+
+    <a href="http://tananh.id.vn/" class="back-portfolio"><span class="arrow">⬅</span><span
+            class="label">Portfolio</span></a>
+</body>
+
+</html>
